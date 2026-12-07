@@ -1,0 +1,1856 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>From Fragmented Data to Self-Service Analytics | Mackenzie Kramer</title>
+
+  <meta name="description" content="A case study in stakeholder engagement, workflow redesign, structured data management, application development, and self-service analytics.">
+
+  <style>
+
+    :root {
+      --background: #FAF9F6;
+      --white: #FFFFFF;
+      --primary: #294B61;
+      --primary-dark: #193548;
+      --primary-light: #E5EDF0;
+      --secondary: #F2F1ED;
+      --text: #292E31;
+      --muted: #65727A;
+      --border: #D4DAD9;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--primary);
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      letter-spacing: -1.8px;
+      max-width: 950px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      letter-spacing: -0.6px;
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      margin: 0 0 20px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 80px));
+      margin: 0 auto;
+    }
+
+    .reading-width {
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    /* NAVIGATION */
+
+    .navigation {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .site-name {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 65px 0 35px;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 35px;
+    }
+
+    .hero-subtitle {
+      font-size: 21px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 850px;
+      margin-bottom: 30px;
+    }
+
+    .hero-description {
+      max-width: 800px;
+      font-size: 17px;
+    }
+
+    .project-meta {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: 30px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 25px 0;
+      margin-top: 35px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .meta-value {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    /* CONFIDENTIALITY NOTE */
+
+    .confidentiality {
+      background: var(--primary-light);
+      border-left: 3px solid var(--primary);
+      padding: 22px 26px;
+      margin-top: 28px;
+    }
+
+    .confidentiality-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .confidentiality p {
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* CONTENTS */
+
+    .contents {
+      padding: 10px 0 25px;
+    }
+
+    .contents-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contents a {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 65px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 25px;
+    }
+
+    .section-first {
+      border-top: none;
+      padding-top: 25px;
+    }
+
+    .section-tinted {
+      background: var(--secondary);
+    }
+
+    .section-blue {
+      background: var(--primary-light);
+    }
+
+    .section-intro {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 800px;
+    }
+
+    /* FIGURES */
+
+    .project-figure {
+      margin: 32px 0 25px;
+    }
+
+    .figure-frame {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .figure-button {
+      display: block;
+      width: 100%;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .figure-button:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 5px;
+    }
+
+    .figure-caption {
+      display: grid;
+      grid-template-columns: 85px 1fr;
+      gap: 15px;
+      margin-top: 15px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .figure-number {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .figure-caption strong {
+      color: var(--text);
+    }
+
+    .figure-disclosure {
+      display: block;
+      font-size: 11px;
+      font-style: italic;
+      margin-top: 5px;
+    }
+
+    .zoom-hint {
+      display: block;
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* EDITORIAL CALLOUT */
+
+    .design-question {
+      border-left: 2px solid var(--primary);
+      padding: 15px 0 15px 25px;
+      margin: 35px 0 10px;
+      max-width: 850px;
+    }
+
+    .design-question span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+
+    .design-question p {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      line-height: 1.5;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    /* DETAIL GRID */
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px 40px;
+      margin-top: 30px;
+    }
+
+    .detail-item {
+      border-top: 1px solid var(--border);
+      padding-top: 17px;
+    }
+
+    .detail-item h3 {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .detail-item p {
+      font-size: 14px;
+      margin-bottom: 0;
+      line-height: 1.8;
+    }
+
+    /* IMPLEMENTATION JOURNEY */
+
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 35px;
+    }
+
+    .journey-step {
+      border-top: 2px solid var(--primary);
+      padding: 18px 0 10px;
+    }
+
+    .journey-number {
+      font-family: Georgia, serif;
+      color: var(--muted);
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .journey-step h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .journey-step p {
+      font-size: 14px;
+      line-height: 1.75;
+      margin-bottom: 0;
+    }
+
+    /* CONTRIBUTION */
+
+    .contribution {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 65px;
+      align-items: start;
+    }
+
+    .contribution-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contribution-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .contribution-list li:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .contribution-list strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    /* REFLECTION */
+
+    .reflection {
+      background: var(--primary);
+      color: var(--white);
+      padding: 70px 0;
+    }
+
+    .reflection h2,
+    .reflection .eyebrow {
+      color: var(--white);
+    }
+
+    .reflection p {
+      color: var(--primary-light);
+      max-width: 800px;
+    }
+
+    .reflection-statement {
+      font-family: Georgia, serif;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.45;
+      max-width: 850px;
+      margin-bottom: 28px;
+    }
+
+    /* FOOTER */
+
+    .project-footer {
+      padding: 45px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .footer-link {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .footer-name {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* IMAGE LIGHTBOX */
+
+    .lightbox {
+      width: min(95vw, 1600px);
+      max-width: none;
+      max-height: 94vh;
+      padding: 45px 18px 18px;
+      border: none;
+      background: var(--white);
+      overflow: auto;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(15, 25, 32, 0.88);
+    }
+
+    .lightbox img {
+      width: auto;
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 8px;
+      right: 15px;
+      border: none;
+      background: transparent;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 760px) {
+
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .nav-inner {
+        min-height: 65px;
+      }
+
+      .site-name {
+        font-size: 17px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 40px 0 25px;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero-subtitle {
+        font-size: 18px;
+      }
+
+      .project-meta {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .section {
+        padding: 42px 0;
+      }
+
+      .confidentiality {
+        padding: 20px;
+      }
+
+      .figure-frame {
+        padding: 5px;
+      }
+
+      .figure-caption {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .detail-grid,
+      .journey,
+      .contribution {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .design-question p {
+        font-size: 23px;
+      }
+
+      .reflection {
+        padding: 45px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav class="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+
+      <a class="site-name" href="index.html">
+        Mackenzie Kramer
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero">
+    <div class="container">
+
+      <a href="index.html#projects" class="back-link">
+        &larr; Back to selected work
+      </a>
+
+      <div class="eyebrow">
+        Selected Work / Data &amp; Technology
+      </div>
+
+      <h1>
+        From Fragmented Data to Self-Service Analytics
+      </h1>
+
+      <p class="hero-subtitle">
+        Connecting stakeholder needs, operational workflows,
+        and data-driven decision-making.
+      </p>
+
+      <div class="hero-description">
+
+        <p>
+          How information is collected and maintained
+          ultimately determines what can be learned from it.
+        </p>
+
+        <p>
+          This case study follows the redesign of a
+          spreadsheet-based event management process into
+          a centralized application supporting operational
+          workflows, utilization reporting, and AI-assisted
+          analysis.
+        </p>
+
+        <p>
+          The project required understanding the needs of
+          different stakeholders, identifying limitations
+          in existing processes, and translating those
+          findings into a technical solution.
+        </p>
+
+      </div>
+
+      <div class="project-meta">
+
+        <div>
+
+          <span class="meta-label">My role</span>
+
+          <div class="meta-value">
+            Project Lead &amp; Solution Development
+          </div>
+
+        </div>
+
+        <div>
+
+          <span class="meta-label">Areas of focus</span>
+
+          <div class="meta-value">
+            Stakeholder Engagement, Process Improvement,
+            Data Architecture, Business Intelligence,
+            Change Management
+          </div>
+
+        </div>
+
+        <div>
+
+          <span class="meta-label">Technical capabilities</span>
+
+          <div class="meta-value">
+            Relational Data Modeling, Application
+            Development, Data Visualization, AI Enablement
+          </div>
+
+        </div>
+
+      </div>
+
+      <aside class="confidentiality">
+
+        <div class="confidentiality-title">
+          A note on this case study
+        </div>
+
+        <p>
+          To protect confidentiality and intellectual
+          property, the organizational context, terminology,
+          data, and visual designs presented in this case
+          study have been adapted for public presentation.
+          The athletic facility setting is illustrative.
+          The figures reflect the general problem-solving
+          process and solution capabilities, while
+          proprietary implementation details and confidential
+          information have been intentionally excluded.
+        </p>
+
+      </aside>
+
+    </div>
+  </header>
+
+
+  <!-- CONTENTS -->
+
+  <div class="contents">
+    <div class="container contents-inner">
+
+      <a href="#problem">The Problem</a>
+      <a href="#discovery">Discovery</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#solution">Solution Design</a>
+      <a href="#application">Application Development</a>
+      <a href="#ai">AI Enablement</a>
+      <a href="#implementation">Implementation</a>
+      <a href="#reflection">Reflection</a>
+
+    </div>
+  </div>
+
+
+  <main>
+
+    <!-- 01: THE PROBLEM -->
+
+    <section class="section section-first" id="problem">
+      <div class="container">
+
+        <div class="eyebrow">
+          01 / The Starting Point
+        </div>
+
+        <h2>When the process outgrows the spreadsheet.</h2>
+
+        <div class="reading-width">
+
+          <p class="section-intro">
+            Operational tracking and performance reporting
+            had become intertwined.
+          </p>
+
+          <p>
+            In the illustrative athletic facility setting,
+            information about event requests, scheduled
+            activities, participation, and utilization
+            is maintained across multiple worksheets.
+          </p>
+
+          <p>
+            Event information is entered in more than
+            one location, statuses are communicated through
+            cell formatting, and summary metrics are
+            maintained alongside operational records.
+            As a result, different worksheets can report
+            different totals for the same activity.
+          </p>
+
+          <p>
+            These limitations make it difficult to maintain
+            consistent information and answer new questions
+            without additional manual work.
+          </p>
+
+        </div>
+
+        <figure class="project-figure">
+
+          <div class="figure-frame">
+
+            <button class="figure-button"
+                    type="button"
+                    aria-label="Enlarge spreadsheet problem illustration">
+
+              <img
+                src="assets/images/utilization-01-spreadsheets.png"
+                alt="Four illustrative spreadsheets showing event tracking, participant counts, common metrics, and requests, with examples of redundant entry and inconsistent totals."
+                loading="lazy">
+
+            </button>
+
+          </div>
+
+          <figcaption class="figure-caption">
+
+            <span class="figure-number">Figure 01</span>
+
+            <div>
+
+              <strong>The spreadsheet problem.</strong>
+
+              An illustrative recreation of fragmented
+              operational tracking, redundant information,
+              inconsistent totals, and reporting embedded
+              within data-entry workflows.
+
+              <span class="figure-disclosure">
+                Fictional records and synthetic data.
+              </span>
+
+            </div>
+
+          </figcaption>
+
+          <span class="zoom-hint">
+            Select image to enlarge
+          </span>
+
+        </figure>
+
+        <div class="design-question">
+
+          <span>The central question</span>
+
+          <p>
+            How could we improve the way information
+            was captured at the source while making
+            it more accessible to the people who
+            needed to use it?
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 02: DISCOVERY -->
+
+    <section class="section" id="discovery">
+      <div class="container">
+
+        <div class="eyebrow">
+          02 / Discovery
+        </div>
+
+        <h2>Understanding the process behind the data.</h2>
+
+        <div class="reading-width">
+
+          <p>
+            Before determining what the solution should
+            look like, I needed to understand how the
+            existing process worked.
+          </p>
+
+          <p>
+            I examined how information moved between
+            stakeholders, where it was recorded, and
+            how it was ultimately used for reporting.
+            This helped identify points where repeated
+            data entry, manual handoffs, and reconciliation
+            created unnecessary work.
+          </p>
+
+          <p>
+            Mapping the process also helped distinguish
+            between the information needed to manage
+            day-to-day activities and the information
+            needed to evaluate performance.
+          </p>
+
+        </div>
+
+        <figure class="project-figure">
+
+          <div class="figure-frame">
+
+            <button class="figure-button"
+                    type="button"
+                    aria-label="Enlarge current-state workflow">
+
+              <img
+                src="assets/images/utilization-02-workflow.png"
+                alt="Swimlane diagram illustrating an athletic facility request workflow across players, coaches, coordinators, managers, and leadership."
+                loading="lazy">
+
+            </button>
+
+          </div>
+
+          <figcaption class="figure-caption">
+
+            <span class="figure-number">Figure 02</span>
+
+            <div>
+
+              <strong>Current-state workflow.</strong>
+
+              A generalized process map illustrating
+              information handoffs, repeated data entry,
+              and manual reporting activities.
+
+              <span class="figure-disclosure">
+                Stakeholder roles and workflow details
+                have been adapted for illustration.
+              </span>
+
+            </div>
+
+          </figcaption>
+
+          <span class="zoom-hint">
+            Select image to enlarge
+          </span>
+
+        </figure>
+
+        <div class="reading-width">
+
+          <p>
+            This shifted the focus of the project.
+            Rather than simply improving the reporting
+            output, I wanted to improve the process
+            that supported it.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 03: REQUIREMENTS -->
+
+    <section class="section section-tinted" id="requirements">
+      <div class="container">
+
+        <div class="eyebrow">
+          03 / Requirements Gathering
+        </div>
+
+        <h2>Designing around the people using the solution.</h2>
+
+        <div class="reading-width">
+
+          <p>
+            Different stakeholders interact with the
+            same information for different reasons.
+          </p>
+
+          <p>
+            Those responsible for coordinating activities
+            need efficient ways to manage requests and
+            maintain event information. Managers need
+            visibility into scheduled activities and
+            assigned resources, while leadership needs
+            consistent information to understand demand
+            and utilization.
+          </p>
+
+          <p>
+            Through stakeholder discussions, I worked
+            to understand these different needs and
+            translate them into functional requirements
+            for the application and its supporting
+            data structure.
+          </p>
+
+        </div>
+
+        <figure class="project-figure">
+
+          <div class="figure-frame">
+
+            <button class="figure-button"
+                    type="button"
+                    aria-label="Enlarge stakeholder requirements">
+
+              <img
+                src="assets/images/utilization-03-requirements.png"
+                alt="Representative user stories for players and coaches, facility coordinators, facility managers, and facility owners."
+                loading="lazy">
+
+            </button>
+
+          </div>
+
+          <figcaption class="figure-caption">
+
+            <span class="figure-number">Figure 03</span>
+
+            <div>
+
+              <strong>Representative stakeholder requirements.</strong>
+
+              User stories illustrating how different
+              operational and analytical needs inform
+              solution design.
+
+              <span class="figure-disclosure">
+                Illustrative user stories rather than
+                verbatim stakeholder interviews.
+              </span>
+
+            </div>
+
+          </figcaption>
+
+          <span class="zoom-hint">
+            Select image to enlarge
+          </span>
+
+        </figure>
+
+        <div class="detail-grid">
+
+          <div class="detail-item">
+
+            <h3>Reduce redundant entry</h3>
+
+            <p>
+              Capture information once where possible
+              and make it available across related
+              operational activities.
+            </p>
+
+          </div>
+
+          <div class="detail-item">
+
+            <h3>Improve data consistency</h3>
+
+            <p>
+              Establish structured information and
+              standardized definitions that support
+              more reliable reporting.
+            </p>
+
+          </div>
+
+          <div class="detail-item">
+
+            <h3>Support operational workflows</h3>
+
+            <p>
+              Design functionality around the activities
+              users already need to perform.
+            </p>
+
+          </div>
+
+          <div class="detail-item">
+
+            <h3>Enable analytical flexibility</h3>
+
+            <p>
+              Allow stakeholders to explore information
+              according to their own questions rather
+              than rely exclusively on predefined reports.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 04: SOLUTION DESIGN -->
+
+    <section class="section" id="solution">
+      <div class="container">
+
+        <div class="eyebrow">
+          04 / Solution Design
+        </div>
+
+        <h2>Establishing a more reliable data foundation.</h2>
+
+        <div class="reading-width">
+
+          <p>
+            With the requirements established, I began
+            organizing information around the business
+            concepts it represented rather than the
+            worksheets in which it had previously
+            been maintained.
+          </p>
+
+          <p>
+            One important distinction was separating
+            incoming requests from approved activities.
+            Requests represent demand, while events
+            represent activities that have been approved
+            and established within the operational process.
+          </p>
+
+          <p>
+            Participation and resource information can
+            then be associated with the relevant activity,
+            supporting more structured operational tracking
+            and analysis.
+          </p>
+
+        </div>
+
+        <figure class="project-figure">
+
+          <div class="figure-frame">
+
+            <button class="figure-button"
+                    type="button"
+                    aria-label="Enlarge conceptual data design">
+
+              <img
+                src="assets/images/utilization-04-design.png"
+                alt="Conceptual relationships between requests, events, participation, and resources, alongside a high-level solution overview."
+                loading="lazy">
+
+            </button>
+
+          </div>
+
+          <figcaption class="figure-caption">
+
+            <span class="figure-number">Figure 04</span>
+
+            <div>
+
+              <strong>Conceptual data relationships and solution overview.</strong>
+
+              A high-level representation of how
+              related operational information supports
+              application functionality and analytical
+              capabilities.
+
+              <span class="figure-disclosure">
+                Conceptual illustration, not a production
+                database schema or system architecture.
+                AI-assisted analysis operates on exported
+                data rather than a direct database connection.
+              </span>
+
+            </div>
+
+          </figcaption>
+
+          <span class="zoom-hint">
+            Select image to enlarge
+          </span>
+
+        </figure>
+
+        <div class="reading-width">
+
+          <p>
+            Establishing this foundation was important
+            because the application needed to support
+            both the collection of information and
+            its subsequent use for analysis.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 05: APPLICATION DEVELOPMENT -->
+
+    <section class="section section-tinted" id="application">
+      <div class="container">
+
+        <div class="eyebrow">
+          05 / Application Development
+        </div>
+
+        <h2>Making information more accessible.</h2>
+
+        <div class="reading-width">
+
+          <p>
+            Once the data foundation was established,
+            I developed an application that brought
+            operational workflows and self-service
+            analytics into a shared environment.
+          </p>
+
+          <p>
+            The application was designed to support
+            request intake, the management of existing
+            requests and events, and the exploration
+            of utilization information.
+          </p>
+
+          <p>
+            My focus was on creating an experience
+            that allowed users to interact with
+            information without needing to understand
+            the underlying technical architecture.
+          </p>
+
+        </div>
+
+        <div class="detail-grid">
+
+          <div class="detail-item">
+
+            <h3>Request intake</h3>
+
+            <p>
+              A structured form for capturing information
+              about incoming requests and anticipated
+              resource needs.
+            </p>
+
+          </div>
+
+          <div class="detail-item">
+
+            <h3>Request management</h3>
+
+            <p>
+              An interface for reviewing existing
+              requests, updating their details,
+              and maintaining their status.
+            </p>
+
+          </div>
+
+          <div class="detail-item">
+
+            <h3>Event management</h3>
+
+            <p>
+              An interface for maintaining information
+              associated with approved activities,
+              participation, and resources.
+            </p>
+
+          </div>
+
+          <div class="detail-item">
+
+            <h3>Utilization analytics</h3>
+
+            <p>
+              Interactive reporting that allows users
+              to explore activity, demand, participation,
+              and utilization across time and locations.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="reading-width"
+             style="margin-top: 35px;">
+
+          <h3>From static reports to self-service analytics.</h3>
+
+          <p>
+            The utilization component was designed
+            to provide a high-level overview while
+            allowing users to explore individual
+            metrics in greater detail.
+          </p>
+
+          <p>
+            Rather than limiting stakeholders to a
+            fixed set of reports, the application
+            supports metric selection, trends over time,
+            and analysis across individual or selected
+            groups of locations.
+          </p>
+
+        </div>
+
+        <figure class="project-figure">
+
+          <div class="figure-frame">
+
+            <button class="figure-button"
+                    type="button"
+                    aria-label="Enlarge utilization dashboard mockup">
+
+              <img
+                src="assets/images/utilization-05-dashboard.png"
+                alt="Illustrative athletic facility utilization dashboard with request and event metrics, acceptance and cancellation rates, participation, facility usage, location filters, and a monthly trend chart."
+                loading="lazy">
+
+            </button>
+
+          </div>
+
+          <figcaption class="figure-caption">
+
+            <span class="figure-number">Figure 05</span>
+
+            <div>
+
+              <strong>Self-service utilization analytics.</strong>
+
+              A recreated dashboard illustrating summary
+              metrics, configurable reporting periods,
+              location selection, and metric-specific
+              trends over time.
+
+              <span class="figure-disclosure">
+                Static illustrative mockup using synthetic
+                data and an adapted interface. Displayed
+                values do not represent organizational
+                performance.
+              </span>
+
+            </div>
+
+          </figcaption>
+
+          <span class="zoom-hint">
+            Select image to enlarge
+          </span>
+
+        </figure>
+
+      </div>
+    </section>
+
+
+    <!-- 06: AI ENABLEMENT -->
+
+    <section class="section" id="ai">
+      <div class="container">
+
+        <div class="eyebrow">
+          06 / AI Enablement
+        </div>
+
+        <h2>Exploring questions beyond the dashboard.</h2>
+
+        <div class="reading-width">
+
+          <p>
+            Dashboards are valuable for answering
+            recurring questions, but it is difficult
+            to anticipate every question a user
+            might have.
+          </p>
+
+          <p>
+            I wanted to explore how AI could complement
+            traditional business intelligence by allowing
+            users to interact with structured information
+            through natural-language questions.
+          </p>
+
+          <p>
+            To support this, I developed an export
+            capability that consolidated relevant
+            information into a format suitable for
+            AI-assisted analysis.
+          </p>
+
+          <p>
+            I also configured an AI agent with contextual
+            information about the data, its terminology,
+            and relevant analytical definitions to support
+            more informed interpretation.
+          </p>
+
+        </div>
+
+        <figure class="project-figure">
+
+          <div class="figure-frame">
+
+            <button class="figure-button"
+                    type="button"
+                    aria-label="Enlarge AI-assisted analysis workflow">
+
+              <img
+                src="assets/images/utilization-06-ai.png"
+                alt="Conceptual workflow illustrating consolidated data export, AI-assisted analysis, ad hoc questions, reconciliation, and summarized insights."
+                loading="lazy">
+
+            </button>
+
+          </div>
+
+          <figcaption class="figure-caption">
+
+            <span class="figure-number">Figure 06</span>
+
+            <div>
+
+              <strong>Extending analytical capabilities through AI.</strong>
+
+              A conceptual representation of how exported
+              information can support ad hoc questions,
+              comparisons, and summarized findings.
+
+              <span class="figure-disclosure">
+                Illustrative workflow and example questions.
+                Proprietary agent configurations and
+                analytical rules are not included.
+              </span>
+
+            </div>
+
+          </figcaption>
+
+          <span class="zoom-hint">
+            Select image to enlarge
+          </span>
+
+        </figure>
+
+        <div class="detail-grid">
+
+          <div class="detail-item">
+
+            <h3>Ad hoc exploration</h3>
+
+            <p>
+              Allow users to ask questions that may
+              not be addressed by existing dashboard
+              visualizations.
+            </p>
+
+          </div>
+
+          <div class="detail-item">
+
+            <h3>Contextual interpretation</h3>
+
+            <p>
+              Provide relevant definitions and background
+              information to support interpretation
+              of the exported data.
+            </p>
+
+          </div>
+
+          <div class="detail-item">
+
+            <h3>Data reconciliation</h3>
+
+            <p>
+              Explore how AI-assisted comparisons
+              can help identify potential discrepancies
+              that warrant further investigation.
+            </p>
+
+          </div>
+
+          <div class="detail-item">
+
+            <h3>Human review</h3>
+
+            <p>
+              Maintain the role of human judgment
+              in validating findings and determining
+              how they should inform decisions.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="design-question">
+
+          <span>The opportunity</span>
+
+          <p>
+            Give people more flexibility in the questions
+            they can ask without removing their role
+            in interpreting the answers.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 07: IMPLEMENTATION -->
+
+    <section class="section section-blue" id="implementation">
+      <div class="container">
+
+        <div class="eyebrow">
+          07 / Implementation &amp; Change Management
+        </div>
+
+        <h2>Building the solution is only part of the process.</h2>
+
+        <div class="reading-width">
+
+          <p>
+            Introducing a new application also means
+            introducing a new way of working.
+          </p>
+
+          <p>
+            Throughout the project, I considered how
+            the redesigned process would fit into
+            users' existing responsibilities and what
+            would be needed to support the transition.
+          </p>
+
+          <p>
+            Implementation involves more than technical
+            development. It also requires communication,
+            feedback, education, and continued attention
+            to how people interact with the solution.
+          </p>
+
+        </div>
+
+        <div class="journey">
+
+          <div class="journey-step">
+
+            <div class="journey-number">01</div>
+
+            <h3>Discover</h3>
+
+            <p>
+              Examine the existing process and identify
+              the underlying causes of operational
+              and analytical challenges.
+            </p>
+
+          </div>
+
+          <div class="journey-step">
+
+            <div class="journey-number">02</div>
+
+            <h3>Define</h3>
+
+            <p>
+              Engage stakeholders and translate their
+              needs into functional requirements.
+            </p>
+
+          </div>
+
+          <div class="journey-step">
+
+            <div class="journey-number">03</div>
+
+            <h3>Design</h3>
+
+            <p>
+              Establish a structured approach to
+              data organization, application
+              functionality, and reporting.
+            </p>
+
+          </div>
+
+          <div class="journey-step">
+
+            <div class="journey-number">04</div>
+
+            <h3>Develop</h3>
+
+            <p>
+              Build the application and analytical
+              functionality around the requirements
+              identified during discovery.
+            </p>
+
+          </div>
+
+          <div class="journey-step">
+
+            <div class="journey-number">05</div>
+
+            <h3>Extend</h3>
+
+            <p>
+              Introduce AI-assisted capabilities
+              to complement self-service reporting
+              and support additional questions.
+            </p>
+
+          </div>
+
+          <div class="journey-step">
+
+            <div class="journey-number">06</div>
+
+            <h3>Enable</h3>
+
+            <p>
+              Support implementation, gather feedback,
+              and continue working toward effective
+              user adoption.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 08: MY CONTRIBUTION -->
+
+    <section class="section" id="contribution">
+      <div class="container">
+
+        <div class="eyebrow">
+          08 / Project Ownership
+        </div>
+
+        <div class="contribution">
+
+          <div>
+
+            <h2>My contribution.</h2>
+
+            <p>
+              I led the project from problem identification
+              through requirements gathering, solution
+              design, application development, and
+              implementation.
+            </p>
+
+            <p>
+              What I enjoyed most was the opportunity
+              to work across both the human and
+              technical aspects of the problem.
+              Understanding how people worked was
+              just as important as determining how
+              the technology should function.
+            </p>
+
+          </div>
+
+          <ul class="contribution-list">
+
+            <li>
+
+              <strong>Stakeholder engagement</strong>
+
+              Understanding user needs and translating
+              them into functional requirements.
+
+            </li>
+
+            <li>
+
+              <strong>Workflow redesign</strong>
+
+              Identifying opportunities to reduce
+              redundant work and improve the way
+              information was maintained.
+
+            </li>
+
+            <li>
+
+              <strong>Data architecture</strong>
+
+              Designing a structured foundation to
+              support operational and analytical needs.
+
+            </li>
+
+            <li>
+
+              <strong>Application development</strong>
+
+              Developing interfaces for operational
+              activities and self-service reporting.
+
+            </li>
+
+            <li>
+
+              <strong>AI enablement</strong>
+
+              Developing data export functionality
+              and configuring contextual AI-assisted
+              analytical capabilities.
+
+            </li>
+
+            <li>
+
+              <strong>Implementation and change management</strong>
+
+              Supporting the transition to a redesigned
+              process, with continued attention to
+              feedback and user adoption.
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 09: REFLECTION -->
+
+    <section class="reflection" id="reflection">
+      <div class="container">
+
+        <div class="eyebrow">
+          09 / Reflection
+        </div>
+
+        <h2>What this project taught me.</h2>
+
+        <div class="reflection-statement">
+          Good analytics begins long before
+          someone opens a dashboard.
+        </div>
+
+        <p>
+          One of my biggest takeaways from this project
+          was the importance of understanding how
+          information is created. Decisions made during
+          workflow design, data collection, and application
+          development ultimately influence what can
+          be learned from that information.
+        </p>
+
+        <p>
+          I also gained a greater appreciation for the
+          relationship between technology and the people
+          expected to use it. A solution can be technically
+          sound, but its value depends on whether it
+          fits into the way people work.
+        </p>
+
+        <p>
+          This project brought together several areas
+          that continue to interest me: understanding
+          complex systems, identifying the root causes
+          of problems, designing around human needs,
+          and using technology to make information
+          more meaningful and accessible.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="project-footer">
+    <div class="container footer-inner">
+
+      <a href="index.html#projects" class="footer-link">
+        &larr; Explore other projects
+      </a>
+
+      <span class="footer-name">
+        Mackenzie Kramer | Selected Work
+      </span>
+
+    </div>
+  </footer>
+
+
+  <!-- IMAGE LIGHTBOX -->
+
+  <dialog class="lightbox"
+          id="image-lightbox"
+          aria-label="Enlarged project figure">
+
+    <button class="lightbox-close"
+            type="button"
+            aria-label="Close enlarged image">
+
+      &times;
+
+    </button>
+
+    <img id="lightbox-image"
+         alt="Enlarged project figure">
+
+  </dialog>
+
+
+  <script>
+
+    const lightbox =
+      document.getElementById("image-lightbox");
+
+    const lightboxImage =
+      document.getElementById("lightbox-image");
+
+    const closeButton =
+      document.querySelector(".lightbox-close");
+
+    document.querySelectorAll(".figure-button")
+      .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+          const image = button.querySelector("img");
+
+          lightboxImage.src = image.src;
+          lightboxImage.alt = image.alt;
+
+          lightbox.showModal();
+
+        });
+
+      });
+
+    closeButton.addEventListener("click", () => {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener("click", event => {
+
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
