@@ -154,17 +154,86 @@
 
     .about-copy p { margin: 0 0 22px; }
 
-    .projects-placeholder {
-      padding: 42px;
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    
+    .project-card {
+      --accent: #294b3c;
+      padding: 35px;
       background: var(--paper);
       border: 1px solid var(--line);
-      color: var(--muted);
+      border-top: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .projects-placeholder h3 {
-      margin: 0 0 10px;
-      color: var(--green);
-      font-size: 25px;
+    
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+    
+    .project-card .eyebrow {
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    
+    .project-card h3 {
+      margin: 0 0 15px;
+      color: var(--accent);
+      font-size: 27px;
+      line-height: 1.3;
+    }
+    
+    .project-card p {
+      color: #62675f;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0 0 22px;
+    }
+    
+    .project-skills {
+      font-size: 11px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+    
+    .project-link {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: auto;
+      color: var(--accent);
+      font-size: 13px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 4px;
+    }
+    
+    .project-link:hover {
+      color: var(--accent);
+      opacity: 0.75;
+    }
+    
+    .project-adrd {
+      --accent: #294b3c;
+    }
+    
+    .project-utilization {
+      --accent: #294b61;
+    }
+    
+    @media (max-width: 720px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    
+      .project-card {
+        padding: 28px;
+      }
     }
 
     .timeline {
@@ -408,30 +477,87 @@
         </div>
       </div>
     </section>
-
+    
     <!-- SELECTED PROJECTS -->
     <section class="section" id="projects">
       <div class="container">
+    
         <div class="section-heading">
           <div class="eyebrow">Selected work</div>
           <h2>Problems worth exploring.</h2>
           <p>
-            A short collection of research and analytical projects.
+            A collection of projects exploring the connections
+            between research, data, people, and technology.
           </p>
         </div>
-        
-        <div class="projects-placeholder">
-          <div class="eyebrow">Population Health Research</div>
-          <h3>Understanding Geographic Disparities in Alzheimer's Disease</h3>
-          <p>
-            Exploring rural–urban disparities and the relationship
-            between community environments, social vulnerability,
-            and Alzheimer's disease prevalence.
-          </p>
-          <a href="project-adrd.html">Explore the research →</a>
+    
+        <div class="projects-grid">
+    
+          <!-- PROJECT 01: ALZHEIMER'S RESEARCH -->
+    
+          <article class="project-card project-adrd">
+    
+            <div class="eyebrow">
+              01 / Population Health Research
+            </div>
+    
+            <h3>
+              Understanding Geographic Disparities in
+              Alzheimer's Disease
+            </h3>
+    
+            <p>
+              Exploring rural–urban disparities and the relationship
+              between community environments, social vulnerability,
+              and Alzheimer's disease prevalence.
+            </p>
+    
+            <div class="project-skills">
+              Population Health · Machine Learning ·
+              Spatial Analysis · Research
+            </div>
+    
+            <a class="project-link" href="project-adrd.html">
+              Explore the research &rarr;
+            </a>
+    
+          </article>
+    
+    
+          <!-- PROJECT 02: UTILIZATION ANALYTICS -->
+    
+          <article class="project-card project-utilization">
+    
+            <div class="eyebrow">
+              02 / Data &amp; Technology
+            </div>
+    
+            <h3>
+              From Fragmented Data to Self-Service Analytics
+            </h3>
+    
+            <p>
+              Redesigning operational workflows through stakeholder
+              engagement, structured data management, application
+              development, and AI-assisted analytics.
+            </p>
+    
+            <div class="project-skills">
+              Workflow Design · Data Architecture ·
+              Business Intelligence · AI Enablement
+            </div>
+    
+            <a class="project-link" href="project-utilization.html">
+              Explore the case study &rarr;
+            </a>
+    
+          </article>
+    
         </div>
+    
       </div>
     </section>
+
 
     
     <!-- EDUCATION AND EXPERIENCE -->
